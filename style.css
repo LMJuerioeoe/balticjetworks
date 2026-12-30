@@ -45,7 +45,6 @@ h1, .step h2 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; font-weig
 .js .sheet { display: none; }
 .sheet { position: relative; width: min(100%, calc(100svh - 160px)); }
 .sheet span { position: absolute; left: 50%; transform: translate(-50%, -50%); font-size: 12px; line-height: 1; font-weight: 500; color: #fff; }
-.labelled { display: none; }
 figcaption { font-size: 14px; line-height: 20px; color: var(--muted); }
 
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 32px; }
@@ -132,22 +131,52 @@ footer::before { content: ""; flex-basis: 100%; border-top: 1px solid var(--line
   .log li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .log p { grid-column: 1 / -1; }
 }
+/* Phones: a bar that stays, and a drawing that uses the full width and runs up behind the text */
 @media (max-width: 640px) {
-  .js .labelled { display: block; padding-top: 32px; }
-  .labelled p { font-size: 14px; line-height: 20px; color: var(--second); }
-  .pan { overflow-x: auto; margin-top: 16px; }
-  .pan canvas { display: block; margin-inline: 20px; box-sizing: content-box; }
-}
-@media (max-width: 560px) {
+  section[id] { scroll-margin-top: 24px; }
   .sheet span { display: none; }
   .actions { gap: 8px; }
   .btn { padding-inline: 14px; font-size: 15px; }
   .top { height: 88px; flex-wrap: wrap; align-content: start; gap: 0 24px; padding-block: 12px 0; }
+  nav { gap: 12px; width: 100%; justify-content: space-between; }
+  nav a { font-size: 14px; }
   .hero, .js .stage { margin-top: -88px; }
   .js .hero { margin-top: 0; }
   .hero { padding-top: 104px; }
-  nav { gap: 12px; width: 100%; justify-content: space-between; }
-  nav a { font-size: 14px; }
-  .specs dl div { grid-template-columns: 7em 1fr; }
+  .js .stage { height: 520svh; }
+  .steps { position: relative; z-index: 1; }
+  .js .kit { margin: -88px -20px -16px; height: auto; align-self: stretch; -webkit-mask: linear-gradient(transparent, #000 56px); mask: linear-gradient(transparent, #000 56px); }
+  .step .btn { height: 48px; }
+  tr > :first-child { width: 112px; }
+  table { table-layout: fixed; }
+  th, td { padding-right: 12px; }
+  .specs dl div { grid-template-columns: 100px 1fr; gap: 12px; }
+  .reel li { width: 78vw; }
+  .viewer { width: 100vw; }
+  .viewer img { margin-inline: auto; }
+  .viewer button { margin-right: 16px; }
+}
+/* Phones held sideways: text and drawing next to each other */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); gap: 24px; min-height: 0; padding-block: 64px 12px; }
+  .steps { align-items: center; }
+  .js .stage { height: 520svh; margin-top: -64px; }
+  h1, .step h2 { font-size: 30px; }
+  .step p { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  .step .actions { margin-top: 16px; gap: 8px; }
+  .step .btn { height: 44px; padding-inline: 14px; font-size: 15px; }
+  .js .kit { height: 100%; }
+}
+.menu { display: none; }
+@media (max-width: 640px), (max-height: 500px) {
+  .top.folds { position: sticky; top: 0; z-index: 2; height: 56px; padding-block: 0; background: var(--page); }
+  .folds .menu { display: block; height: 44px; margin-right: -12px; padding-inline: 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 16px/1 Archivo, sans-serif; cursor: pointer; }
+  .folds nav { display: none; }
+  .folds.open nav { display: block; position: absolute; inset: 56px 0 auto; width: auto; padding: 4px 20px 16px; background: var(--page); border-bottom: 1px solid var(--line); max-height: calc(100svh - 56px); overflow-y: auto; }
+  .folds.open nav a { display: block; font-size: 18px; line-height: 52px; border-top: 1px solid var(--line); }
+  .folds ~ main .hero, .js .folds ~ main .stage { margin-top: -56px; }
+  .js .folds ~ main .hero { margin-top: 0; }
+  .folds ~ main .hero { padding-top: 72px; }
+  .folds ~ main section[id] { scroll-margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, nav a, .step { transition: none; } }

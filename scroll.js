@@ -54,7 +54,7 @@ const ease = (t) => t * t * (3 - 2 * t);
 
 const stage = document.querySelector('.stage');
 const canvas = stage.querySelector('canvas');
-const sheet = document.querySelector('.labelled canvas');
+const ctx = canvas.getContext('2d');
 const steps = [...stage.querySelectorAll('.step')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const atlas = new Image();
@@ -83,27 +83,57 @@ for (const [part, text, x, y, turn, place] of [
 const byName = Object.fromEntries(PARTS.map((row) => [row[0], row]));
 const ALIGN = { on: 'center', c: 'center', l: 'right', r: 'left' };
 
-const density = () => Math.min(2, devicePixelRatio || 1);
+// On phones the view travels: it moves in on each group of parts until the names are readable.
+// scroll progress, assembly progress, centre x, y, width and height to keep in view, and
+// 1 where the step has buttons, so the drawing starts below them
+const phone = matchMedia('(max-width: 640px), (max-height: 500px)');
+const TOUR = [
+  [0, 0, 800, 803, 1640, 1640, 1], [0.04, 0, 800, 803, 1640, 1640, 1],
+  [0.13, 0.1, 862, 1300, 1210, 760, 0], [0.23, 0.1, 862, 1300, 1210, 760, 0],
+  [0.37, 0.36, 800, 740, 1000, 1150, 0],
+  [0.45, 0.38, 335, 960, 720, 560, 0], [0.52, 0.38, 335, 960, 720, 560, 0],
+  [0.6, 0.38, 1265, 960, 720, 560, 0], [0.66, 0.38, 1265, 960, 720, 560, 0],
+  [0.76, 0.6, 800, 1060, 800, 620, 0], [0.81, 0.62, 800, 1060, 800, 620, 0],
+  [0.92, 0.86, 800, 800, 1300, 1250, 1], [1, 1, 800, 800, 1300, 1250, 1],
+];
 
-function fit(target, css) {
-  target.style.width = target.style.height = css + 'px';
-  target.width = target.height = Math.round(css * density());
+function view(p, w, h) {
+  if (!phone.matches) {
+    const zoom = ease(range(p, 0.66, 0.88));
+    return { q: p, cx: CENTRE, cy: 803 - 51 * zoom, k: (Math.min(w, h) / 1610) * (1 + 0.26 * zoom), top: 0, near: +(w >= 520) };
+  }
+  let i = 1;
+  while (i < TOUR.length - 1 && p > TOUR[i][0]) i++;
+  const from = TOUR[i - 1], to = TOUR[i];
+  const t = range(p, from[0], to[0]), e = ease(t);
+  const mix = (n, at = e) => from[n] + (to[n] - from[n]) * at;
+  const top = lift * mix(6);
+  return { q: mix(1, t), cx: mix(2), cy: mix(3), k: Math.min(w / mix(4), (h - top) / mix(5)), top, near: range(1640 - mix(4), 200, 400) };
 }
+
+let width = 0, height = 0, lift = 0;
 
 function resize() {
   const box = canvas.parentElement;
-  fit(canvas, Math.floor(Math.min(box.clientWidth, box.clientHeight)));
+  width = box.clientWidth;
+  height = box.clientHeight;
+  if (!phone.matches) width = height = Math.floor(Math.min(width, height));
+  lift = Math.max(0, -parseFloat(getComputedStyle(box).marginTop) || 0); // how far the canvas reaches up behind the text
+  const density = Math.min(2, devicePixelRatio || 1);
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  canvas.width = Math.round(width * density);
+  canvas.height = Math.round(height * density);
   shown = -1;
 }
 
-function draw(target, p) {
-  const ctx = target.getContext('2d');
-  const size = target.width, css = size / density();
-  const zoom = ease(range(p, 0.66, 0.88));
-  const k = (size / 1610) * (1 + 0.26 * zoom);
-  const cy = 803 + (752 - 803) * zoom;
-  ctx.setTransform(k, 0, 0, k, size / 2 - CENTRE * k, size / 2 - cy * k);
-  ctx.clearRect(-800, -800, 3200, 3200);
+function draw(scroll) {
+  const density = canvas.width / width;
+  const { q: p, cx, cy, k: scale, top, near } = view(scroll, width, height);
+  const k = scale * density;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(k, 0, 0, k, canvas.width / 2 - cx * k, ((height + top) / 2) * density - cy * k);
   for (const [, sx, sy, w, h, x, y, dx, dy, a, b, mode] of PARTS) {
     const t = ease(range(p, a, b));
     let left = x + dx * t, wide = w;
@@ -112,8 +142,9 @@ function draw(target, p) {
     ctx.drawImage(atlas, sx, sy, w, h, left, y + dy * t, wide, h);
     ctx.globalAlpha = 1;
   }
-  if (css < 560) return; // too small to read; the labelled drawing below the scene takes over
-  const px = ((css < 660 ? 11 : 12) * density()) / k;
+  // Section codes fit inside their parts early; the longer names wait until the view is closer
+  const codes = phone.matches ? range(scale, 0.2, 0.22) : near;
+  const px = (width < 660 ? 11 : 12) / scale;
   ctx.font = `500 ${px}px Archivo, sans-serif`;
   ctx.textBaseline = 'middle';
   for (const [part, text, x, y, turn, place] of LABELS) {
@@ -121,7 +152,8 @@ function draw(target, p) {
     const t = ease(range(p, a, b));
     const on = place === 'on' && mode === 0;
     ctx.globalAlpha = on ? 1 - range(p, 0.6, 0.7) : 1 - range(t, 0, 0.12);
-    if (part.startsWith('nac')) ctx.globalAlpha *= 1 - range(p, 0.16, 0.22); // the tail closes over it
+    if (/^(nac|fanC)/.test(part)) ctx.globalAlpha *= 1 - range(p, 0.16, 0.22); // the tail closes over these
+    ctx.globalAlpha *= /^[FW][LR]?\d/.test(text) ? codes : near;
     if (ctx.globalAlpha === 0) continue;
     ctx.fillStyle = place === 'on' ? '#fff' : '#50555d';
     ctx.textAlign = ALIGN[place];
@@ -133,6 +165,7 @@ function draw(target, p) {
     ctx.restore();
   }
   ctx.globalAlpha = 1;
+  return p;
 }
 
 function frame() {
@@ -144,9 +177,9 @@ function frame() {
   if (Math.abs(target - eased) < 0.0005) eased = target;
   if (eased === shown) return;
   shown = eased;
-  draw(canvas, eased);
+  const p = draw(eased);
   let s = 0;
-  while (s < STEPS.length - 1 && eased >= STEPS[s + 1]) s++;
+  while (s < STEPS.length - 1 && p >= STEPS[s + 1] - 1e-6) s++;
   if (s !== step) { step = s; steps.forEach((el, i) => el.classList.toggle('on', i === s)); }
 }
 
@@ -154,8 +187,6 @@ atlas.onload = () => document.fonts.load('500 12px Archivo').finally(() => {
   document.documentElement.classList.add('js');
   resize();
   new ResizeObserver(resize).observe(canvas.parentElement);
-  fit(sheet, 760);
-  draw(sheet, 0);
   requestAnimationFrame(frame);
 });
 atlas.src = 'img/falcon-50-atlas.webp';

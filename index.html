@@ -16,7 +16,8 @@
 <body>
 <header class="top wrap">
   <a class="mark" href="#top">BalticJetWorks</a>
-  <nav aria-label="Sections">
+  <button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+  <nav id="sections" aria-label="Sections">
     <a href="#bench">On the bench</a>
     <a href="#progress">Progress</a>
     <a href="#falcon">Falcon 50</a>
@@ -64,11 +65,6 @@
       </div>
       </div>
     </div>
-  </section>
-
-  <section class="labelled" aria-label="Labelled parts">
-    <p class="wrap">Every part by name. Swipe sideways to see them all</p>
-    <div class="pan" tabindex="0" role="group" aria-label="Labelled drawing"><canvas role="img" aria-label="Falcon 50 parts from above. Fuselage sections F1A to F6; wing panels WL1 to WL3 and WR1 to WR3; flaps, ailerons and winglets; nacelle fronts and rears; three fans; stabilisers and elevators; lower fin, upper fin and rudder; battery hatch"></canvas></div>
   </section>
 
   <section id="bench" class="wrap" aria-labelledby="bench-h">
@@ -171,6 +167,7 @@
   <p>A hobby project, not affiliated with Dassault Aviation</p>
 </footer>
 <dialog class="viewer" aria-label="Poster"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script src="menu.js" defer></script>
 <script src="posters.js" defer></script>
 <script type="module" src="scroll.js"></script>
 </body>

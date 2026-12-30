@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BalticJetWorks: scale jets you can print at home</title>
+<meta name="description" content="3D-printable RC aircraft designed in Tallinn. Follow the Falcon 50 from first drawing to first flight.">
+<meta property="og:title" content="BalticJetWorks">
+<meta property="og:description" content="3D-printable RC aircraft designed in Tallinn.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4f5f6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="mark" href="#top">BalticJetWorks</a>
+  <nav aria-label="Sections">
+    <a href="#bench">On the bench</a>
+    <a href="#falcon">Falcon 50</a>
+    <a href="#posters">Posters</a>
+    <a href="#log">Log</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="stage">
+    <div class="hero wrap">
+      <div class="steps">
+        <div class="step on">
+          <h1>Scale jets you can print at home</h1>
+          <p>BalticJetWorks designs RC aircraft in Tallinn as sets of printable parts. The first is a three-engine Falcon 50.</p>
+          <div class="actions">
+            <a class="btn primary" href="#falcon">See the Falcon 50</a>
+            <a class="btn" href="#log">Read the build log</a>
+          </div>
+        </div>
+        <div class="step">
+          <h2>Ten sections make the fuselage</h2>
+          <p>Each joint lines up on four carbon pins, 2 mm thick and 50 mm long.</p>
+        </div>
+        <div class="step">
+          <h2>The wings come off for transport</h2>
+          <p>One plug per wing carries every servo wire. The winglets come off too.</p>
+        </div>
+        <div class="step">
+          <h2>Three fans go in last</h2>
+          <p>Screwed covers hold them, so any fan comes out again with a screwdriver.</p>
+        </div>
+        <div class="step">
+          <h2>One thirteenth of a Falcon 50</h2>
+          <p>1450 mm across the winglets and 1440 mm long.</p>
+          <div class="actions"><a class="btn primary" href="#falcon">See the specs</a></div>
+        </div>
+      </div>
+      <div class="kit">
+        <canvas role="img" aria-label="Falcon 50 parts from above. Fuselage sections F1A to F6; wing panels WL1 to WL3 and WR1 to WR3; flaps, ailerons and winglets; nacelle fronts and rears; three fans; stabilisers and elevators; lower fin, upper fin and rudder; battery hatch"></canvas>
+        <div class="sheet">
+          <img src="img/falcon-50-parts.webp" width="1600" height="1605" fetchpriority="high" alt="The printed parts of the 1:13 Falcon 50 laid out from above: ten fuselage sections, wings, winglets, nacelles, tail and battery hatch, with the three ducted fans in blue">
+          <!-- Part numbers, positioned on the ten fuselage sections -->
+          <span style="top:4.6%">F1A</span><span style="top:12.8%">F1B</span><span style="top:19.7%">F2A</span><span style="top:33.2%">F2B</span><span style="top:41.2%">F3A</span><span style="top:51.5%">F3B</span><span style="top:61%">F4A</span><span style="top:69.8%">F4B</span><span style="top:84%">F5</span><span style="top:93%">F6</span>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="labelled" aria-label="Labelled parts">
+    <p class="wrap">Every part by name. Swipe sideways to see them all</p>
+    <div class="pan" tabindex="0" role="group" aria-label="Labelled drawing"><canvas role="img" aria-label="Falcon 50 parts from above. Fuselage sections F1A to F6; wing panels WL1 to WL3 and WR1 to WR3; flaps, ailerons and winglets; nacelle fronts and rears; three fans; stabilisers and elevators; lower fin, upper fin and rudder; battery hatch"></canvas></div>
+  </section>
+
+  <section id="bench" class="wrap" aria-labelledby="bench-h">
+    <div class="head">
+      <h2 id="bench-h">On the bench</h2>
+      <p>Renders of the design files, not photos</p>
+    </div>
+    <article class="plane">
+      <img src="img/falcon-50-bench.webp" width="1400" height="875" loading="lazy" alt="Unpainted white Falcon 50 model standing on its landing gear on a workbench, front three-quarter render">
+      <div>
+        <h3>Dassault Falcon 50</h3>
+        <p>A three-engine business jet in two sizes, 1:13 on 50 mm fans and 1:10 on 64 mm fans. The flaps run on rails, and the kit comes with paint masks and decals.</p>
+        <p class="status">Not on Cults3D yet</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="falcon" class="falcon" aria-labelledby="falcon-h">
+    <div class="wrap">
+      <div class="sky">
+        <div class="scale" aria-hidden="true">1:13</div>
+        <img src="img/falcon-50-winglets.webp" width="2000" height="1300" loading="lazy" alt="White Falcon 50 with winglets banking in flight, all three engine intakes visible">
+      </div>
+      <h2 id="falcon-h">Falcon 50</h2>
+      <p class="lead">The small one has to fit a 220 mm print bed, take a grass strip and come apart for the car.</p>
+      <div class="specs">
+        <table>
+          <thead><tr><td></td><th scope="col">1:13</th><th scope="col">1:10</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wingspan</th><td>1450 mm with winglets</td><td>1830 mm</td></tr>
+            <tr><th scope="row">Length</th><td>1440 mm</td><td>1872 mm</td></tr>
+            <tr><th scope="row">Power</th><td>3 × 50 mm fans, 4S</td><td>3 × 64 mm fans, 6S</td></tr>
+            <tr><th scope="row">Print bed</th><td>220 mm</td><td>300 mm</td></tr>
+          </tbody>
+        </table>
+        <dl>
+          <div><dt>Airframe</dt><dd>LW-PLA, with PETG and carbon where it carries load</dd></div>
+          <div><dt>Landing gear</dt><dd>Fixed on the 1:13 prototype, with a steering nose wheel</dd></div>
+          <div><dt>Wings</dt><dd>Removable for transport, winglets too</dd></div>
+          <div><dt>Flaps</dt><dd>Four, running on rails</dd></div>
+        </dl>
+      </div>
+      <figure class="duct">
+        <img src="img/falcon-50-duct.webp" width="1554" height="538" loading="lazy" alt="Cutaway of the rear fuselage: a duct curves down from the intake on top to a blue fan in the tail">
+        <figcaption>The rear fuselage cut in half. Air for the centre engine enters on top and drops through an S-duct to the fan in the tail.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="posters" aria-labelledby="posters-h">
+    <div class="head wrap">
+      <h2 id="posters-h">Posters</h2>
+      <p>Original artwork, not official Dassault posters</p>
+    </div>
+    <ul class="reel">
+      <li><a href="img/posters/one-thirteenth-large.webp"><img src="img/posters/one-thirteenth.webp" width="640" height="896" loading="lazy" alt="Poster: One thirteenth of a Falcon 50, with the printed parts laid out under a large orange 1:13"></a></li>
+      <li><a href="img/posters/cross-oceans-large.webp"><img src="img/posters/cross-oceans.webp" width="640" height="896" loading="lazy" alt="Poster: Built to cross oceans, with a Falcon 50 flying low over the sea into a red sunset"></a></li>
+      <li><a href="img/posters/count-the-lights-large.webp"><img src="img/posters/count-the-lights.webp" width="640" height="896" loading="lazy" alt="Poster: Count the lights, with a Falcon 50 from behind at night, three engines glowing in front of a large 3"></a></li>
+      <li><a href="img/posters/from-the-factory-large.webp"><img src="img/posters/from-the-factory.webp" width="640" height="896" loading="lazy" alt="Poster: Straight from the factory, with a Falcon 50 climbing steeply against yellow sun rays"></a></li>
+      <li><a href="img/posters/taken-farther-large.webp"><img src="img/posters/taken-farther.webp" width="640" height="896" loading="lazy" alt="Poster: The Falcon 50, taken farther, with a white Falcon 50EX in front of large gold letters EX on green"></a></li>
+      <li><a href="img/posters/goes-farther-large.webp"><img src="img/posters/goes-farther.webp" width="640" height="896" loading="lazy" alt="Poster: Falcon 50EX goes farther, with a Falcon 50EX climbing against green sun rays"></a></li>
+    </ul>
+  </section>
+
+  <section id="log" class="wrap" aria-labelledby="log-h">
+    <div class="head">
+      <h2 id="log-h">Workshop log</h2>
+      <p>Newest first</p>
+    </div>
+    <ol class="log">
+      <li><time datetime="2026-11-20">20 Nov 2026</time><p>The side nacelle intakes and the belly hatch now bolt on with heat-set inserts, so each fan comes out with a screwdriver. The build manuals have assembly pictures for every chapter.</p></li>
+      <li><time datetime="2026-11-20">20 Nov 2026</time><p>Livery kit: paint masks for each fuselage section, decal sheets and a placement guide for both scales.</p></li>
+      <li><time datetime="2026-11-19">19 Nov 2026</time><p>Both scales packaged, with print-ready parts in numbered folders, build manuals and parts lists.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>BalticJetWorks, RC models designed in Estonia</p>
+  <p>A hobby project, not affiliated with Dassault Aviation</p>
+</footer>
+<dialog class="viewer" aria-label="Poster"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script src="posters.js" defer></script>
+<script type="module" src="scroll.js"></script>
+</body>
+</html>
